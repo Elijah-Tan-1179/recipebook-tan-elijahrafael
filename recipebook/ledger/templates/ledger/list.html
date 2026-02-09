@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+</head>
+<body>
+    <h1>Recipe Book</h1>
+    <ul>
+        {% for recipes in recipelist %}
+            <li>{{recipes.name}}</li>
+            <ul>
+                {% for ingredient in recipes.ingredients %}
+                    <li>{{ingredient.quantity}} of {{ingredient.name}}</li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </ul>
+</body>
+</html>
