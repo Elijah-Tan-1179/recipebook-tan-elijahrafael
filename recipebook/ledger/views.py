@@ -68,6 +68,11 @@ recipes = [
     }
 ]
 
-def recipelist(request):
-    context = {'recipelist': recipes[0]["recipes"]}
+def recipe_list(request):
+    context = {'recipe_list': recipes[0]['recipes']}
     return render(request, 'ledger/list.html', context)
+
+def recipe(request, recipe_number):
+    recipe = recipes[0]['recipes'][recipe_number - 1]
+    context = {"recipe": recipe}
+    return render(request, 'ledger/recipe.html', context)
