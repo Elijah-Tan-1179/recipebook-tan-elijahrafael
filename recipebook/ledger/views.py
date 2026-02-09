@@ -70,4 +70,4 @@ recipes = [
 
 def recipelist(request):
     context = {'recipelist': recipes[0]["recipes"]}
-    return render(request, 'recipes/list.html', context)
+    return render(request, 'ledger/list.html', context)
