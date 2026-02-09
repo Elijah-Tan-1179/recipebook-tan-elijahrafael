@@ -16,8 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.shortcuts import redirect
 
+# Includes a redirect from root to recipe_list.
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('ledger.urls'))
+    path('', lambda request: redirect('recipe_list')),
+    path('', include('ledger.urls')),
 ]
