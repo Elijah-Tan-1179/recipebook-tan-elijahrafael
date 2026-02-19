@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Book</title>
-</head>
-<body>
+{% extends 'base.html' %} 
+
+{% title block %}Recipe Book{% endblock %}
+
+{% body block %}
     <h1>Recipe Book</h1>
     <h2>Recipe List</h2>
     <ul>
@@ -15,5 +12,4 @@
             </a>
         {% endfor %}
     </ul>
-</body>
-</html>
+{% endblock %}
