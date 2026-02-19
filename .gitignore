@@ -1,0 +1,4 @@
+recipebook/db.sqlite3
+recipebook/ledger/__pycache__/
+recipebook/ledger/migrations/__pycache__/
+recipebook/recipebook/__pycache__/
