@@ -68,13 +68,10 @@ recipes = [
     }
 ]
 
-def recipe_list(request):
-    context = {'recipe_list': recipes[0]['recipes']}
-    return render(request, 'ledger/list.html', context)
+class RecipeListView(ListView):
+    model = Recipe
+    template_name = 'ledger/list.html'
 
-# View for recipe takes recipe_number as an argument to 
-# identify which recipe and ingredients to list.
-def recipe(request, recipe_number):
-    recipe = recipes[0]['recipes'][recipe_number - 1]
-    context = {"recipe": recipe}
-    return render(request, 'ledger/recipe.html', context)
+class RecipeDetailView(DetailView):
+    model = Recipe
+    template_name = 'ledger/recipe.html'
