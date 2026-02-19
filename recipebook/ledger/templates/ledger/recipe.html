@@ -6,8 +6,8 @@
     <h1>Recipe Book</h1>
     <h2>{{recipe.name}}</h2>
     <ul>
-        {% for ingredient in recipe.ingredients %}
-            <li>{{ingredient.quantity}} of {{ingredient.name}}</li>
+        {% for recipeingredient in recipe.ingredients.all %}
+            <li>{{recipeingredient.quantity}} of {{recipe.ingredient.name}}</li>
         {% endfor %}
     </ul>
 {% endblock %}

@@ -6,9 +6,9 @@
     <h1>Recipe Book</h1>
     <h2>Recipe List</h2>
     <ul>
-        {% for recipes in recipe_list %}
-            <a href="{% url 'recipes' forloop.counter %}">
-                <li>{{recipes.name}}</li>
+        {% for recipe in recipe_list %}
+            <a href="{% url 'recipe_detail' recipe.pk %}">
+                <li>{{recipe.name}}</li>
             </a>
         {% endfor %}
     </ul>
