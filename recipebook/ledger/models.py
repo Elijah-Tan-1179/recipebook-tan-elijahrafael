@@ -1,13 +1,26 @@
 from django.db import models
+from django.urls import reverse
 
 # Create your models here.
 class Ingredient(models.Model):
     name = models.CharField(max_length=None)
 
+    def __str__(self):
+        return f"{name}"
+
+    def get_absolute_url(self):
+        return reverse('ingredient_detail', args=[str(self.name)])
+
 class Recipe(models.Model):
     name = models.CharField(max_length=None)
 
+    def __str__(self):
+        return f"{name}"
+
+    def get_absolute_url(self):
+        return reverse('recipe_detail', args=[str(self.name)])
+
 class RecipeIngredients(models.Model):
-    quantity = modelsDecimalField(max_digits=None, decimal_places=1)
+    quantity = models.DecimalField(max_digits=10, decimal_places=1)
     ingredient = models.ForeignKey(Ingredient, on_delete=models.CASCADE, related_name='recipe')
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name='ingredients')
