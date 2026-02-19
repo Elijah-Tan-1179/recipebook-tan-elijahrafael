@@ -21,6 +21,6 @@ class Recipe(models.Model):
         return reverse('recipe_detail', args=[str(self.pk)])
 
 class RecipeIngredients(models.Model):
-    quantity = models.DecimalField(max_digits=10, decimal_places=1)
+    quantity = models.CharField(max_length=100)
     ingredient = models.ForeignKey(Ingredient, on_delete=models.CASCADE, related_name='recipe')
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name='ingredients')
