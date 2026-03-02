@@ -3,11 +3,18 @@
 {% block title %}Recipe Book{% endblock %}
 
 {% block body %}
-    <h1>Recipe Book</h1>
-    <h2>{{recipe.name}}</h2>
+    <a href="{% url 'recipe_list' %}">
+        <li>Return to Recipe List</li>
+    </a>
+    <h2>Recipe: {{recipe.name}}</h2>
+    <p><b>Author: </b>{{recipe.author.name}}</p>
+    <p><b>About the author: </b>{{recipe.author.bio}}</p>
+    <p><b>Ingredients: </b></p>
     <ul>
         {% for recipeingredient in recipe.ingredients.all %}
-            <li>{{recipeingredient.quantity}} of {{recipeingredient.ingredient.name}}</li>
+            <li>{{recipeingredient.quantity}} pcs of {{recipeingredient.ingredient.name}}</li>
         {% endfor %}
     </ul>
+    <p><b>Created on: </b>{{recipe.created_on}}</p>
+    <p><b>Updated on: </b>{{recipe.update_on}}</p>
 {% endblock %}
