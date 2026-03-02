@@ -27,7 +27,10 @@ class Ingredient(models.Model):
 
 class Recipe(models.Model):
     name = models.CharField(max_length=100)
-    author = models.ForeignKey(Profile, on_delete=models.SET_NULL, null=True, related_name="recipes")
+    author = models.ForeignKey(Profile,
+                               on_delete=models.SET_NULL,
+                               null=True,
+                               related_name="recipes")
     created_on = models.DateTimeField(auto_now=False, auto_now_add=True)
     update_on = models.DateTimeField(auto_now=True, auto_now_add=False)
 
@@ -40,11 +43,15 @@ class Recipe(models.Model):
     class Meta:
         verbose_name_plural = "recipes"
 
+
 class RecipeIngredients(models.Model):
     quantity = models.CharField(max_length=100)
-    ingredient = models.ForeignKey(Ingredient, on_delete=models.CASCADE, related_name='recipe')
-    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name='ingredients')
+    ingredient = models.ForeignKey(Ingredient,
+                                   on_delete=models.CASCADE,
+                                   related_name='recipe')
+    recipe = models.ForeignKey(Recipe,
+                               on_delete=models.CASCADE,
+                               related_name='ingredients')
 
     class Meta:
         verbose_name_plural = "recipeIngredients"
-

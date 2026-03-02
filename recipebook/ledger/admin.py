@@ -21,7 +21,7 @@ class ProfileInline(admin.StackedInline):
     can_delete = False
 
 
-class UserAdmin(admin.BaseUserAdmin):
+class UserAdmin(BaseUserAdmin):
     inlines = [ProfileInline,]
 
 
@@ -30,4 +30,3 @@ admin.site.register(Recipe, RecipeAdmin)
 admin.site.register(RecipeIngredients, RecipeIngredientsAdmin)
 admin.site.unregister(User)
 admin.site.register(User, UserAdmin)
-
