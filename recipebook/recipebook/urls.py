@@ -23,4 +23,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', lambda request: redirect('recipe_list')),
     path('', include('ledger.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
 ]
