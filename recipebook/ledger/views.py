@@ -1,6 +1,6 @@
-from .models import Recipe, RecipeIngredients, Ingredient, RecipeImage
+from .models import (Recipe,
+                     RecipeImage)
 from .forms import RecipeForm, RecipeImageForm
-from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView
 from django.views.generic.list import ListView
