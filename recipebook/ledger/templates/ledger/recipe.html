@@ -1,6 +1,14 @@
 {% extends 'ledger/base.html' %}
 
+{% load static %}
+
 {% block title %}Recipe Book{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}" type="text/css">
+<style>
+</style>
+{% endblock %}
 
 {% block body %}
     <a href="{% url 'recipe_list' %}">
@@ -15,6 +23,16 @@
             <li>{{recipeingredient.quantity}} pcs of {{recipeingredient.ingredient.name}}</li>
         {% endfor %}
     </ul>
+
+    {% for recipeImage in recipe.images.all %}
+        <img src="{{recipeImage.image.url}}" alt="{{recipeImage.description}}" class="recipe-image">
+        <p><b>Image description:</b> {{recipeImage.description}}</p>
+    {% empty %}
+        <p>No images for this recipe.</p>
+    {% endfor %}
+
     <p><b>Created on: </b>{{recipe.created_on}}</p>
     <p><b>Updated on: </b>{{recipe.update_on}}</p>
 {% endblock %}
+
+{% block scripts %}{% endblock %}

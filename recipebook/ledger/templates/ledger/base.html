@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+{% block static %}{% endblock %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% block title %}{% endblock %}</title>
+{% block style %}{% endblock %}
 </head>
 <body>
     {% if user.is_authenticated %}
@@ -21,7 +23,7 @@
     {% endif %}
     <h1>Recipe Book</h1>
     <hr>
-    {% block body %}
-    {% endblock %}
+    {% block body %}{% endblock %}
+    {% block scripts %}{% endblock %}
 </body>
 </html>
