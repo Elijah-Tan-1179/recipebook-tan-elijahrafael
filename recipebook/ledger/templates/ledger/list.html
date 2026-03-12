@@ -5,7 +5,10 @@
 {% block style %}{% endblock %}
 
 {% block body %}
+    <h1>Recipe Book</h1>
+    <hr>
     <h2>Recipe List</h2>
+    <a href="{% url 'recipe_add' %}">Add recipe</a>
     <ul>
         {% for recipe in recipe_list %}
             <a href="{% url 'recipe_detail' recipe.pk %}">

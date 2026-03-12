@@ -1,0 +1,10 @@
+{% extends 'ledger/base_form.html' %}
+
+{% block body %}
+<h2>Add Recipe Image</h2>
+<form method="POST" {% if "image" in request.path %}enctype="multipart/form-data"{% endif %}>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add image</button>
+</form>
+{% endblock %}

@@ -11,6 +11,8 @@
 {% endblock %}
 
 {% block body %}
+    <h1>Recipe Book</h1>
+    <hr>
     <a href="{% url 'recipe_list' %}">
         <li>Return to Recipe List</li>
     </a>
@@ -30,6 +32,7 @@
     {% empty %}
         <p>No images for this recipe.</p>
     {% endfor %}
+    <a href="{% url 'recipe_add_image' recipe.pk %}">Add image to recipe</a>
 
     <p><b>Created on: </b>{{recipe.created_on}}</p>
     <p><b>Updated on: </b>{{recipe.update_on}}</p>
