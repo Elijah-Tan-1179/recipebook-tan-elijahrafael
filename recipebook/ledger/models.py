@@ -55,3 +55,14 @@ class RecipeIngredients(models.Model):
 
     class Meta:
         verbose_name_plural = "recipeIngredients"
+
+
+class RecipeImage(models.Model):
+    image = models.ImageField(upload_to='images/', null=False)
+    description = models.CharField(max_length=255)
+    recipe = models.ForeignKey(Recipe,
+                               on_delete=models.CASCADE,
+                               related_name='images')
+    
+    class Meta:
+        verbose_name_plural = "recipeImages"
