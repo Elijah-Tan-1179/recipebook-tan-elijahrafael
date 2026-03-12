@@ -2,3 +2,12 @@ recipebook/db.sqlite3
 recipebook/ledger/__pycache__/
 recipebook/ledger/migrations/__pycache__/
 recipebook/recipebook/__pycache__/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.webp
+*.bmp
+*.tiff
